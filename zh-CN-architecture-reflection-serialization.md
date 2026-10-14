@@ -141,5 +141,5 @@ virtual bool DeserializeObjectGraphProperties(
 
 ## 下一步
 
-- [Prefab 工作流](zh-CN-scene-prefabs)：补丁操作如何表达 Override。
+- [Prefab 工作流](zh-CN-prefab-workflow)：补丁操作如何表达 Override。
 - [脚本 API 参考](zh-CN-scripting-api)：清单如何变成两种语言的绑定。

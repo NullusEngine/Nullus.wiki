@@ -45,7 +45,7 @@ The scripts prepare third-party content inside the repository working tree and d
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Debug --target Editor
+cmake --build build --config Debug --target Editor Launcher
 ```
 
 The repository also ships a wrapper that creates `build/windows`, derives MSBuild parallelism from the CPU count, and restores the MetaParser project when needed:

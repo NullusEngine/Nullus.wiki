@@ -32,6 +32,20 @@ Thumbnail and preview generation is subject to per-frame budgets and caching, so
 
 ## Import flow
 
+### Import a model or texture
+
+Prerequisites: an open project and a source format listed in [Models, Meshes, and Textures](en-assets-models-textures).
+
+1. Select the destination in the Asset Browser and use `Show in explorer` to open its disk location, or open the project's `Assets/` directly.
+2. Copy the model and its texture dependencies there, preserving relative directories used by the model. When copying from another project, copy source assets rather than its `Library/`.
+3. Return to the editor and wait for watcher refresh and import. Read failure diagnostics in the Console; a large model's thumbnail can appear later than its asset entry.
+4. Expand the model's generated Prefab/mesh/material sub-assets and drag the Prefab into the Hierarchy. Textures can be dragged onto compatible material reference fields.
+5. Saving changes to the external source triggers incremental import. To force a rebuild, right-click the source asset and choose `Reimport`. Do not overwrite generated sub-assets as independent source files.
+
+Expected result: the browser shows the source and applicable sub-assets, the model instance is selectable in the scene, and the Console has no import errors.
+
+`Import Here...`, `Create > Scene`, and `Create > Material` are currently disabled. Import by copying into `Assets/`; create and save scenes through `File`. Rename or move existing assets through editor operations and preserve their `.meta` identity data; moving only the source file can change reference identity.
+
 ```text
 source file changes
   -> asset watcher marks it dirty

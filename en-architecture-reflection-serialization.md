@@ -141,5 +141,5 @@ The engine owns the graph format and the component owns its payload, keeping the
 
 ## Next steps
 
-- [Prefab Workflow](en-scene-prefabs) shows how patch operations express overrides.
+- [Prefab Workflow](en-prefab-workflow) shows how patch operations express overrides.
 - [Scripting API Reference](en-scripting-api) shows how the manifest becomes bindings in two languages.

@@ -45,7 +45,7 @@ Linux / macOS：
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Debug --target Editor
+cmake --build build --config Debug --target Editor Launcher
 ```
 
 仓库同时提供封装脚本，它会创建 `build/windows` 目录、按 CPU 数决定 MSBuild 并行度，并在需要时恢复 MetaParser 项目：

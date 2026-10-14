@@ -2,7 +2,26 @@
 
 > [中文](zh-CN-scripting-api) | **English** | [Docs](Home) | [Repository](https://github.com/NullusEngine/Nullus)
 
-This page lists the types and members currently available in the scripting manifest. The manifest file is `Library/ScriptApi/ScriptApi.json`, currently at schema version `2`, and both C# and Lua bindings are generated from it.
+This page describes the public scripting surface. The shared native API metadata is `Library/ScriptApi/ScriptApi.json` at schema version `2`; C# projects it into managed types, while Lua installs its own runtime table and userdata adapters. Metadata availability does not imply identical language APIs.
+
+## Language scope and exact signatures
+
+The member tables below primarily describe C#. Signatures and nullability come from [GeneratedBindings.cs](https://github.com/NullusEngine/Nullus/blob/main/Managed/Nullus.Managed/GeneratedBindings.cs); component, scene, input, and time helpers also live in [Behaviour.cs](https://github.com/NullusEngine/Nullus/blob/main/Managed/Nullus.Managed/Behaviour.cs). Selected complete C# signatures are:
+
+| Signature | Semantics |
+| --- | --- |
+| `public static void Destroy(Object? target, float delay = 0.0f)` | Null or already destroyed targets are ignored; the managed wrapper is invalidated immediately |
+| `public static GameObject Instantiate(GameObject original)` | Original must be non-null and alive; clones its hierarchy |
+| `public T? AddComponent<T>() where T : Component` | Instance method on GameObject; check the nullable result |
+| `public T? GetComponent<T>() where T : Component` | Instance method on GameObject; absence returns null |
+| `public static GameObject? Find(string objectName)` | Missing name returns null |
+| `public void Translate(Vector3 translation, Space relativeTo)` | The one-argument overload uses `Space.Self` |
+| `public void Rotate(Vector3 eulerAngles, Space relativeTo)` | Degrees; the one-argument overload uses `Space.Self` |
+| `public Vector3 InverseTransformPoint(Vector3 point)` | Inverts position, rotation, and scale; zero-scale components resolve to zero |
+
+Lua's actual adapter is [LuaScriptBackend.cpp](https://github.com/NullusEngine/Nullus/blob/main/Runtime/Scripting/LuaScriptBackend.cpp). Use `Nullus.Find(name)`, `object:GetComponent(typeName)`, and `object:CreatePrimitive("Cube")`; Lua has no C# generic syntax or `new GameObject(...)` constructor. Lua vectors are tables with `x/y/z` fields. Read, modify, and assign back a Transform property to change the native value. Managed convenience methods such as `Transform.Rotate` are not automatically installed on Lua userdata.
+
+For UI, C# uses the exported element handle members listed below. Lua addresses an element by name through `canvas:SetText(name, text)`, `GetText(name)`, `SetValue(name, value)`, `GetValue(name)`, `SetChecked(name, checked)`, `GetChecked(name)`, and `Focus(name)`. It also exposes `GetDocumentGeneration()`. Do not pass a C# element handle into Lua or assume the C# configuration member list is available there.
 
 ## Object
 
@@ -53,7 +72,15 @@ Base class for script components.
 | `GetComponent<T>()` | Retrieve a component |
 | `GameObject.Find(string)` | Find by name |
 | `GameObject.FindWithTag(string)` | Find by tag |
-| `CreatePrimitive(string type = "Cube")` | Create a primitive |
+| `GameObject CreatePrimitive(string primitiveType = "Cube")` | Instance method; creates geometry in the caller's scene and parents it to the caller |
+
+```csharp
+var root = new GameObject("Example Root");
+GameObject cube = root.CreatePrimitive("Cube");
+cube.transform.localPosition = new Vector3(0.0f, 0.0f, 5.0f);
+```
+
+Call `CreatePrimitive` on an instance, for example `root.CreatePrimitive("Cube")`. The signature comes from the [current managed binding](https://github.com/NullusEngine/Nullus/blob/main/Managed/Nullus.Managed/GeneratedBindings.cs). The caller must belong to a valid scene; an unsupported primitive type or invalid object causes creation to fail.
 
 ## Transform
 

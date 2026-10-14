@@ -2,7 +2,7 @@
 
 > [中文](zh-CN-getting-started-first-project) | **English** | [Docs](Home) | [Repository](https://github.com/NullusEngine/Nullus)
 
-This page takes the shortest path to a running result: create a project, build a scene, add a light, attach a first script, and enter Play. You never have to leave the editor.
+This page takes the shortest path to a running result: create a project, build a visible cube scene, attach a first script, and enter Play. Manage the project and scene in the editor and edit script contents in an external code editor.
 
 ## Prerequisites
 
@@ -22,25 +22,23 @@ Start the Launcher, choose to create a project, and provide a name, a disk locat
 
 ## 2. Open the editor
 
-Open the new project from the Launcher. The editor opens the last used scene, which is empty on first launch.
-
-Check the status bar and title bar to confirm the active project before making changes, so edits do not land in a different project.
+Open the new project from the Launcher. Confirm that the title and project path point to the directory you just created. The first open requires asset initialization and script compilation; an asset still being imported is not necessarily missing.
 
 ## 3. Build a scene
 
-1. Create a GameObject from the Hierarchy.
-2. Confirm in the Inspector that it already carries a `TransformComponent`.
-3. Add a `CameraComponent` through the component selector and place the camera near the object.
-4. Add a `LightComponent`. When using a non-directional light, set `Range` and `OuterCutoff`.
-5. Adjust the Transform with the Scene View gizmo until the view makes sense.
+1. Choose `File > New Scene` (`Ctrl+N`). The current editor creates a base scene with `Main Camera`, a directional light, ambient light, and a skybox.
+2. Choose `GameObjects > Primitives > Cube`. Select Cube in the Hierarchy and set its Transform position to `(0, 0, 5)`, rotation to `(0, 0, 0)`, and scale to `(1, 1, 1)` in the Inspector.
+3. Select `Main Camera` and confirm that both position and rotation are `(0, 0, 0)`. Forward is `+Z`, so the camera faces the cube. Keep the camera and cube at different positions.
+4. Keep the default directional and ambient lights. If your scene has none, use `GameObjects > Others > Camera` and `GameObjects > Lights > Light` to create separate objects, then configure the light type in the Inspector.
+5. Choose `File > Save Scene As...` (`Ctrl+Shift+S`) and save to `Assets/Scenes/FirstScene.scene` inside the project. Use `Ctrl+S` for subsequent saves.
 
-If you need geometry, import a model or use `GameObject.CreatePrimitive` from a script. Import is covered in [Models, Meshes, and Textures](en-assets-models-textures).
+Expected result: the Hierarchy contains Cube, a camera, and lights; the Game View shows the cube in Play mode. Scene View uses a separate editor camera, so its composition does not establish what the game camera sees.
 
-Save the scene. Scenes and Prefabs are stored as reflection-driven object graphs that include hierarchy and component fields; see [Reflection and Serialization](en-architecture-reflection-serialization) for the format.
+For external geometry, follow [Models, Meshes, and Textures](en-assets-models-textures). Scene and Prefab file formats are described in [Reflection and Serialization](en-architecture-reflection-serialization).
 
 ## 4. Write your first C# script
 
-Create a `.cs` file under the project's `Assets` directory deriving from `Nullus.Behaviour`:
+Open `Assets/Scripts` in the Asset Browser, creating the directory with `Create > Folder` if needed. Right-click empty space, choose `Create > C# Script`, and name it `Rotator`. Open `Rotator.cs` in a code editor and replace its contents with:
 
 ```csharp
 using Nullus;
@@ -61,11 +59,13 @@ public sealed class Rotator : Behaviour
 
 Saving triggers an incremental build through the asset watcher. On success the editor hot reloads at a frame boundary and preserves fields; on failure the previous working assembly keeps running and the error appears in the Console.
 
-Attach the script to the GameObject and press Play. Stopping returns to edit mode.
+After compilation succeeds, drag `Rotator.cs` from the Asset Browser onto the **Cube object row** in the Hierarchy, rather than empty space. Select Cube, confirm that the Inspector shows the Rotator script component, and save the scene again.
+
+Press Play on the toolbar. The cube should rotate in the Game View and the Console should show `Rotator awake`. Press Stop to return to edit mode; the runtime rotation is not written back to the edit scene.
 
 ## 5. Write your first Lua script
 
-Lua shares the same native object model and API manifest. A script returns a module table and the lifecycle functions are members of that table:
+This is an optional alternative to C#. Create a script with `Create > Lua Script`, edit it, and drag it onto another test object. Lua shares the native object model and API manifest. A script returns a module table and the lifecycle functions are members of that table:
 
 ```lua
 local Module = {}
@@ -86,6 +86,17 @@ return Module
 - Press Play. The Game View shows the runtime output while the Scene View keeps the editing camera.
 - The Console collects script logs and errors.
 - The Profiler panel shows Timeline or Tracy data when the matching build switches are on; see [Profiling and Graphics Debugging](en-quality-profiling).
+
+## Troubleshooting and limits
+
+| Symptom | Check |
+| --- | --- |
+| No cube in the Game View | Check that the camera is enabled, Cube is along `+Z`, lights remain, and model/material import succeeded |
+| A script cannot attach | Check Console compilation errors, inheritance from `Behaviour`, and that the drop targets an object row |
+| Double-click does not open an IDE | Configure the external editor or open the file from disk; see [Script Debugging and Hot Reload](en-scripting-debugging) |
+| Rotation resets after Stop | This is expected Play sandbox behavior; change and save the initial Transform in edit mode |
+
+The menus and APIs on this page have been checked against source. Example compilation, runtime unit tests, and a full desktop walkthrough are separate validation levels. Current acceptance scope is recorded in [Debugging and Testing](en-quality-debugging).
 
 ## What appeared on disk
 

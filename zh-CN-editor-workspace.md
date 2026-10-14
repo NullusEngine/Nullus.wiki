@@ -67,7 +67,7 @@
 
 ### Hierarchy
 
-显示当前场景的对象树，支持父子和选中状态展示、Prefab 连接状态着色，以及删除所选对象。Prefab 实例、Override、丢失引用与生成只读对象会以不同颜色标记，含义见[Prefab 工作流](zh-CN-scene-prefabs)。
+显示当前场景的对象树，支持父子和选中状态展示、Prefab 连接状态着色，以及删除所选对象。Prefab 实例、Override、丢失引用与生成只读对象会以不同颜色标记，含义见[Prefab 工作流](zh-CN-prefab-workflow)。
 
 ### Inspector
 

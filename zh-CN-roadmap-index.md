@@ -19,7 +19,7 @@
 | --- | --- | --- | --- |
 | 场景与对象模型 | 已实现 | GameObject、组件、Transform、层级 | [场景、GameObject 与组件](zh-CN-scene-objects) |
 | 组件生命周期 | 已实现 | Awake / Enable / Start / Update / FixedUpdate / LateUpdate / Destroy | [生命周期与激活状态](zh-CN-scene-lifecycle) |
-| Prefab | 已实现 | Stage、Variant、嵌套、Override、解除关联 | [Prefab 工作流](zh-CN-scene-prefabs) |
+| Prefab | 部分实现 | 创建/实例化、Stage 保存、Override 已接入；Variant/Unpack 原生工作流的面板入口未齐 | [Prefab 工作流](zh-CN-prefab-workflow) |
 | 资产管线 | 已实现 | 资产数据库、工件清单、依赖跟踪、缩略图 | [Asset Browser 与导入](zh-CN-assets-pipeline) |
 | 模型导入 | 已实现 | glTF / FBX / OBJ，生成网格、材质、纹理与 Prefab | [模型、网格与纹理](zh-CN-assets-models-textures) |
 | 纹理 Mip 与压缩 | 部分实现 | RGBA8/16F、BC1/3/5/7；BC6H、ASTC、ETC2 仅为扩展点 | 同上 |

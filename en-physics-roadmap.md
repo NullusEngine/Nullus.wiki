@@ -4,7 +4,7 @@
 
 This page states the current state of physics and interaction, the gaps, and the dependencies.
 
-## Current status: not implemented
+## Current status: planned
 
 ### What exists
 
@@ -45,7 +45,7 @@ This page states the current state of physics and interaction, the gaps, and the
 
 ## Relationship to animation
 
-Dynamic character control depends on physics; kinematic character control depends on the animation state machine. Their implementation order can interleave; see [Animation Status and Plans](en-animation-roadmap).
+Dynamic character control depends on a physics solver; kinematic control first needs shapes, sweeps, and collision queries. Animation state machines coordinate presentation and are not prerequisites for kinematic controllers. The two implementation paths can interleave; see [Animation Status and Plans](en-animation-roadmap).
 
 ## Not a commitment
 

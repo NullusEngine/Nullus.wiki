@@ -17,7 +17,8 @@
 - **场景与对象**
   - [场景、GameObject 与组件](zh-CN-scene-objects)
   - [生命周期与激活状态](zh-CN-scene-lifecycle)
-  - [Prefab 工作流](zh-CN-scene-prefabs)
+- **Prefab 工作流**
+  - [Prefab 工作流](zh-CN-prefab-workflow)
 - **资产与内容管线**
   - [Asset Browser 与导入](zh-CN-assets-pipeline)
   - [模型、网格与纹理](zh-CN-assets-models-textures)
@@ -60,7 +61,8 @@
 - **参考手册**
   - [目录结构与命令行](zh-CN-reference-layout-cli)
   - [构建选项](zh-CN-reference-build-options)
-- **发展路线**
+- **示例与发展路线**
+  - [最小完整示例](zh-CN-roadmap-minimal-example)
   - [功能状态矩阵](zh-CN-roadmap-index)
 
 **English**
@@ -78,7 +80,8 @@
 - **Scenes and Objects**
   - [Scenes, GameObjects, and Components](en-scene-objects)
   - [Lifecycle and Activation](en-scene-lifecycle)
-  - [Prefab Workflow](en-scene-prefabs)
+- **Prefab Workflow**
+  - [Prefab Workflow](en-prefab-workflow)
 - **Assets and Content Pipeline**
   - [Asset Browser and Import](en-assets-pipeline)
   - [Models, Meshes, and Textures](en-assets-models-textures)
@@ -121,6 +124,7 @@
 - **Reference**
   - [Project Layout and Command Line](en-reference-layout-cli)
   - [Build Options](en-reference-build-options)
-- **Roadmap**
+- **Examples and Roadmap**
+  - [Minimal Complete Example](en-roadmap-minimal-example)
   - [Feature Status Matrix](en-roadmap-index)
 

@@ -80,4 +80,4 @@ For the persistent render-side data and the per-frame payload, see [Rendering Ov
 ## Next steps
 
 - [Lifecycle and Activation](en-scene-lifecycle) explains callback ordering.
-- [Prefab Workflow](en-scene-prefabs) turns an object hierarchy into a reusable asset.
+- [Prefab Workflow](en-prefab-workflow) turns an object hierarchy into a reusable asset.

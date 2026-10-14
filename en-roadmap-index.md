@@ -19,7 +19,7 @@ Status describes **capability**, not validation scope. An "implemented" capabili
 | --- | --- | --- | --- |
 | Scene and object model | Implemented | GameObjects, components, Transform, hierarchy | [Scenes, GameObjects, and Components](en-scene-objects) |
 | Component lifecycle | Implemented | Awake / Enable / Start / Update / FixedUpdate / LateUpdate / Destroy | [Lifecycle and Activation](en-scene-lifecycle) |
-| Prefab | Implemented | Stage, Variant, nesting, overrides, unpack | [Prefab Workflow](en-scene-prefabs) |
+| Prefab | Partial | Creation/instantiation, Stage saving, and overrides are integrated; Variant/Unpack native workflows lack complete panel entry points | [Prefab Workflow](en-prefab-workflow) |
 | Asset pipeline | Implemented | Asset database, artifact manifests, dependency tracking, thumbnails | [Asset Browser and Import](en-assets-pipeline) |
 | Model import | Implemented | glTF / FBX / OBJ producing meshes, materials, textures, and Prefabs | [Models, Meshes, and Textures](en-assets-models-textures) |
 | Texture mips and compression | Partial | RGBA8/16F and BC1/3/5/7; BC6H, ASTC, and ETC2 are extension points only | Same page |

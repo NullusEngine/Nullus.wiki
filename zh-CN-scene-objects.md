@@ -80,4 +80,4 @@
 ## 下一步
 
 - [生命周期与激活状态](zh-CN-scene-lifecycle)：搞清回调顺序。
-- [Prefab 工作流](zh-CN-scene-prefabs)：把对象层级变成可复用资产。
+- [Prefab 工作流](zh-CN-prefab-workflow)：把对象层级变成可复用资产。

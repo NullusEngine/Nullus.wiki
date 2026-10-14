@@ -2,7 +2,26 @@
 
 > **中文** | [English](en-scripting-api) | [Docs](Home) | [Repository](https://github.com/NullusEngine/Nullus)
 
-本页列出当前脚本清单中可用的类型与成员。清单文件是 `Library/ScriptApi/ScriptApi.json`，schema 版本为 `2`，C# 与 Lua 由同一份清单生成绑定。
+本页说明公开脚本接口。共享的原生 API 元数据位于 `Library/ScriptApi/ScriptApi.json`，当前 schema 版本为 `2`；C# 将其投影为托管类型，Lua 则安装自己的运行时表和 userdata 适配器。存在元数据不代表两种语言的 API 完全一致。
+
+## 语言范围与完整签名
+
+下方成员表主要描述 C#。签名与可空性以 [GeneratedBindings.cs](https://github.com/NullusEngine/Nullus/blob/main/Managed/Nullus.Managed/GeneratedBindings.cs) 为准；组件、场景、输入和时间封装还位于 [Behaviour.cs](https://github.com/NullusEngine/Nullus/blob/main/Managed/Nullus.Managed/Behaviour.cs)。以下是部分完整 C# 签名：
+
+| 签名 | 关键语义 |
+| --- | --- |
+| `public static void Destroy(Object? target, float delay = 0.0f)` | null 或已销毁目标无操作；托管包装立即失效 |
+| `public static GameObject Instantiate(GameObject original)` | 原对象必须非 null 且仍存活；克隆对象层级 |
+| `public T? AddComponent<T>() where T : Component` | GameObject 实例方法；检查可空返回值 |
+| `public T? GetComponent<T>() where T : Component` | GameObject 实例方法；不存在时返回 null |
+| `public static GameObject? Find(string objectName)` | 找不到名称时返回 null |
+| `public void Translate(Vector3 translation, Space relativeTo)` | 单参数重载默认 `Space.Self` |
+| `public void Rotate(Vector3 eulerAngles, Space relativeTo)` | 角度单位为度；单参数重载默认 `Space.Self` |
+| `public Vector3 InverseTransformPoint(Vector3 point)` | 逆变换位置、旋转和缩放；零缩放分量返回零 |
+
+Lua 的实际适配器位于 [LuaScriptBackend.cpp](https://github.com/NullusEngine/Nullus/blob/main/Runtime/Scripting/LuaScriptBackend.cpp)。使用 `Nullus.Find(name)`、`object:GetComponent(typeName)` 与 `object:CreatePrimitive("Cube")`；Lua 没有 C# 泛型语法或 `new GameObject(...)` 构造器。Lua 向量是带 `x/y/z` 字段的表，修改 Transform 时应读取、修改并赋回属性。`Transform.Rotate` 等托管便利方法不会自动安装到 Lua userdata 上。
+
+UI 在 C# 中使用下方导出的元素句柄成员。Lua 用元素名调用 `canvas:SetText(name, text)`、`GetText(name)`、`SetValue(name, value)`、`GetValue(name)`、`SetChecked(name, checked)`、`GetChecked(name)` 与 `Focus(name)`，也提供 `GetDocumentGeneration()`。不要向 Lua 传 C# 元素句柄，或假设整张 C# 配置成员表都可在 Lua 中调用。
 
 ## Object
 
@@ -53,7 +72,15 @@
 | `GetComponent<T>()` | 取组件 |
 | `GameObject.Find(string)` | 按名字查找 |
 | `GameObject.FindWithTag(string)` | 按标签查找 |
-| `CreatePrimitive(string type = "Cube")` | 创建图元 |
+| `GameObject CreatePrimitive(string primitiveType = "Cube")` | 实例方法；在调用对象的场景中创建图元，并把调用对象设为父对象 |
+
+```csharp
+var root = new GameObject("Example Root");
+GameObject cube = root.CreatePrimitive("Cube");
+cube.transform.localPosition = new Vector3(0.0f, 0.0f, 5.0f);
+```
+
+这里的 `CreatePrimitive` 通过实例调用，例如 `root.CreatePrimitive("Cube")`。签名来自[当前托管绑定](https://github.com/NullusEngine/Nullus/blob/main/Managed/Nullus.Managed/GeneratedBindings.cs)，不是 Unity 的静态工厂。调用对象必须属于有效场景；不支持的图元类型或失效对象会导致创建失败。
 
 ## Transform
 

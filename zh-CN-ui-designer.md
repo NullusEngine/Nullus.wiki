@@ -6,6 +6,18 @@
 
 ## UI Document Designer
 
+### 创建一个屏幕界面
+
+前置条件：用 `NLS_ENABLE_GAME_UI=ON` 构建编辑器，打开可运行且已经保存的场景。
+
+1. 在 Asset Browser 的项目目录右键，选择 `Create > UI Document`，命名为 `HUD`。编辑器创建 `.ui` 文件并打开 UI Designer；也可双击文件或从 `Window > UI Designer` 找到面板。
+2. 在设计器的 Hierarchy 选中根节点，在 `Controls` 点击 `Panel` 添加子节点。设 `Name` 为 `StatusPanel`、`Layout > Size` 为 `(320, 100)`，把 `Style > Background` 设为不透明颜色。
+3. 在预览中确认面板可见。点击 `Save`，应显示 `Saved`；`Undo` / `Redo` 可回退或恢复设计操作，`Reload` 重新读磁盘文档。
+4. 在场景中创建空对象 `HUD`，通过 Inspector 的组件添加入口加入 `UICanvasComponent`。把 `.ui` 文件拖到 `Document` 引用字段，设置 `Render Mode` 为 `Screen Overlay`。
+5. 保存场景并进入 Play。预期 Game View 上出现有色面板。需要文字时添加 Text/Button，填写 `Text`，并按项目字体资源配置字体；需要脚本控制时给元素唯一名字，通过 Canvas API 查找。
+
+设计器能编辑名称、文本、布局模式/大小/间距与背景色。完整文档 schema 的所有字段尚未全部做成控件；更多样式和资源配置仍需编辑 JSON。文档能解析只证明格式有效，字体、输入与最终画面仍需在目标后端运行检查。
+
 编辑器提供 `UIDocumentDesigner` 面板，用于打开与编辑 UI 文档：
 
 - 打开文档后按 `UIDocument` 的定义构建元素树；

@@ -67,7 +67,7 @@ The `Tracy Profiler` submenu offers `Open Tracy Profiler` and `Open Capture Fold
 
 ### Hierarchy
 
-Shows the object tree with parent/child and selection state, Prefab connection coloring, and deletion of the selection. Prefab instances, overrides, missing references, and generated read-only objects are colored differently; see [Prefab Workflow](en-scene-prefabs).
+Shows the object tree with parent/child and selection state, Prefab connection coloring, and deletion of the selection. Prefab instances, overrides, missing references, and generated read-only objects are colored differently; see [Prefab Workflow](en-prefab-workflow).
 
 ### Inspector
 

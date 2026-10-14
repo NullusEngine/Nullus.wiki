@@ -6,6 +6,18 @@ The editor is both a consumer and a stress test of the UI system. This page cove
 
 ## UI Document Designer
 
+### Create a screen interface
+
+Prerequisites: an editor built with `NLS_ENABLE_GAME_UI=ON` and an open, saved, runnable scene.
+
+1. Right-click in a project directory in the Asset Browser, choose `Create > UI Document`, and name it `HUD`. The editor creates a `.ui` file and opens UI Designer. Double-click the file to reopen it, or find the panel under `Window > UI Designer`.
+2. Select the root in the designer Hierarchy and click `Panel` under `Controls` to add a child. Set `Name` to `StatusPanel`, `Layout > Size` to `(320, 100)`, and `Style > Background` to an opaque color.
+3. Confirm that the panel appears in the preview. Click `Save` and check for `Saved`. `Undo` / `Redo` revert or restore design operations; `Reload` reads the document from disk.
+4. Create an empty scene object named `HUD` and add `UICanvasComponent` through the Inspector's component selector. Drag the `.ui` file onto `Document` and set `Render Mode` to `Screen Overlay`.
+5. Save the scene and enter Play. A colored panel should appear over the Game View. For text, add Text/Button, fill in `Text`, and configure a project font resource. For script control, give elements unique names and look them up through the Canvas API.
+
+The designer exposes names, text, layout mode/size/spacing, and background color. Controls do not yet cover every schema field; some styling and resource configuration still require JSON edits. Successful parsing establishes format validity; fonts, input, and final output still need target-backend runtime checks.
+
 The editor provides a `UIDocumentDesigner` panel for opening and editing UI documents:
 
 - Opening a document builds the element tree following the `UIDocument` definition.

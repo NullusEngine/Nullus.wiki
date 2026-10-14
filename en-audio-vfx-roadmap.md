@@ -4,7 +4,7 @@
 
 This page covers audio, particles, post-processing, video, and media. None of these has a usable runtime implementation yet, but both the artifact side and the render side already have defined attachment points.
 
-## Current status: not implemented
+## Current status: planned
 
 ### What exists
 

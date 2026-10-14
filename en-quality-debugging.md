@@ -93,7 +93,15 @@ Tools/StackDump/StackDump.exe
 
 In debug builds an assertion failure breaks directly with a call stack, which is far more useful than analyzing logs afterwards.
 
-## Next steps
+## Documentation acceptance scope
+
+On 2026-10-14, `NullusUnitTests`, `Editor`, and `Launcher` were rebuilt successfully from the current source on Windows. The 10 C# code blocks in the handbook compiled into separate language validation assemblies with zero errors and zero warnings.
+
+Of 496 selected tests covering Prefabs, UI, the script runtime, editor scripting, Launcher, object graphs, and asset databases, 490 passed and 6 were skipped for environment or explicit feature switches. The 13 shader-related cases passed after setting the repository's DXC path. These tests exercise native/managed contracts; they do not replace the complete desktop interaction workflow.
+
+The full desktop exercise, backend shutdown stability, and documentation publishing on `main` require separate acceptance. Commands, log locations, skip reasons, and Wiki synchronization results are recorded in the repository's `Tools/Docs/ACCEPTANCE.md`. This is evidence for this run, not a support claim for other platforms.
+
+## Further reading
 
 - [Profiling and Graphics Debugging](en-quality-profiling) covers CPU and GPU time plus capture analysis.
 - [Build Options](en-reference-build-options) lists every switch.
