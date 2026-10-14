@@ -1,60 +1,102 @@
 # Nullus Engine
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/NullusEngine/Nullus/Images/NullusLogo.png" width="280" alt="Nullus Engine">
-</p>
+Nullus documentation is maintained in the repository and published here as a read-only mirror.
 
-<p align="center">
-  <strong>面向实时 3D 创作的 C++20 原生引擎</strong><br>
-  场景、资产、脚本、Editor、运行时和多后端渲染使用同一条引擎主链路。
-</p>
+## 中文
 
-Nullus 是一个持续演进的 C++ 3D 引擎。它提供项目启动器和可视化 Editor，也保留了面向引擎研发的模块边界、反射代码生成和显式 RHI 架构。本 Wiki 面向使用者与贡献者，介绍当前可用的工作流和工程约束。
+**认识 Nullus**
 
-> 本 Wiki 只描述已经接入主线的能力。设计稿、性能实验、RenderDoc 捕获记录和版本绑定的验证证据仍以源码仓库中的 Docs 目录为准。
+- [认识 Nullus - 引擎概览](zh-CN-start-overview) **Start here**
+- [认识 Nullus - 核心概念与术语](zh-CN-start-concepts)
+- [安装与快速入门 - 环境准备与构建](zh-CN-getting-started-build)
+- [安装与快速入门 - 第一个项目](zh-CN-getting-started-first-project)
+- [使用编辑器 - 编辑器工作区](zh-CN-editor-workspace)
+- [使用编辑器 - 视口操作与快捷键](zh-CN-editor-interaction)
+- [使用编辑器 - 编辑器与项目设置](zh-CN-editor-settings)
+- [场景与对象 - 场景、GameObject 与组件](zh-CN-scene-objects)
+- [场景与对象 - 生命周期与激活状态](zh-CN-scene-lifecycle)
+- [场景与对象 - Prefab 工作流](zh-CN-scene-prefabs)
+- [资产与内容管线 - Asset Browser 与导入](zh-CN-assets-pipeline)
+- [资产与内容管线 - 模型、网格与纹理](zh-CN-assets-models-textures)
+- [资产与内容管线 - 引用、工件与缓存](zh-CN-assets-references)
+- [渲染、材质与光照 - 渲染概览](zh-CN-rendering-overview)
+- [渲染、材质与光照 - 相机、光源与画面输出](zh-CN-rendering-cameras-lights)
+- [渲染、材质与光照 - 材质与 ShaderLab](zh-CN-rendering-materials)
+- [渲染、材质与光照 - 图形后端与大场景特性](zh-CN-rendering-backends)
+- [大场景与资源管理 - 可见性与遮挡剔除](zh-CN-large-scenes-visibility-occlusion)
+- [大场景与资源管理 - LOD 与 HLOD](zh-CN-large-scenes-lod-hlod)
+- [大场景与资源管理 - 资源驻留与预算](zh-CN-large-scenes-streaming)
+- [游戏逻辑与脚本 - 脚本系统概览](zh-CN-scripting-overview)
+- [游戏逻辑与脚本 - 脚本 API 参考](zh-CN-scripting-api)
+- [游戏逻辑与脚本 - 脚本调试与热重载](zh-CN-scripting-debugging)
+- [用户界面 - UI 系统概览](zh-CN-ui-overview)
+- [用户界面 - UI Designer 与编辑器扩展](zh-CN-ui-designer)
+- [动画与角色 - 动画现状与规划](zh-CN-animation-roadmap)
+- [物理与交互 - 物理现状与规划](zh-CN-physics-roadmap)
+- [音频、特效与媒体 - 音频与特效现状及规划](zh-CN-audio-vfx-roadmap)
+- [AI 与联网 - AI 与联网现状及规划](zh-CN-ai-networking-roadmap)
+- [平台、构建与发布 - 平台支持矩阵](zh-CN-platform-build-platforms)
+- [平台、构建与发布 - Game 运行时与资产清单](zh-CN-platform-build-runtime)
+- [扩展与引擎架构 - 模块结构](zh-CN-architecture-modules)
+- [扩展与引擎架构 - 反射与序列化](zh-CN-architecture-reflection-serialization)
+- [扩展与引擎架构 - 任务系统与线程模型](zh-CN-architecture-jobs-threading)
+- [扩展与引擎架构 - 编辑器脚本扩展](zh-CN-architecture-editor-extensions)
+- [调试、性能与质量 - 调试与测试](zh-CN-quality-debugging)
+- [调试、性能与质量 - 性能分析与图形调试](zh-CN-quality-profiling)
+- [参考手册 - 目录结构与命令行](zh-CN-reference-layout-cli)
+- [参考手册 - 构建选项](zh-CN-reference-build-options)
+- [发展路线 - 功能状态矩阵](zh-CN-roadmap-index)
 
-## 从这里开始
+## English
 
-- [[快速开始]]：获取源码、准备依赖、构建并启动 Editor。
-- [[编辑器与资产工作流]]：项目、场景、资源导入、Prefab 和日常编辑闭环。
-- [[渲染架构]]：RHI、FrameGraph、着色器与大场景渲染能力。
-- [[材质与ShaderLab]]：StandardPBR、参数、关键字、预览与重载。
-- [[脚本系统]]：C# / Lua、生命周期、热重载与调试。
+**Getting to Know Nullus**
 
-## 当前能力概览
+- [Getting to Know Nullus - Engine Overview](en-start-overview) **Start here**
+- [Getting to Know Nullus - Core Concepts and Terminology](en-start-concepts)
+- [Install and Quick Start - Environment and Build](en-getting-started-build)
+- [Install and Quick Start - Your First Project](en-getting-started-first-project)
+- [Using the Editor - Editor Workspace](en-editor-workspace)
+- [Using the Editor - Viewport Controls and Shortcuts](en-editor-interaction)
+- [Using the Editor - Editor and Project Settings](en-editor-settings)
+- [Scenes and Objects - Scenes, GameObjects, and Components](en-scene-objects)
+- [Scenes and Objects - Lifecycle and Activation](en-scene-lifecycle)
+- [Scenes and Objects - Prefab Workflow](en-scene-prefabs)
+- [Assets and Content Pipeline - Asset Browser and Import](en-assets-pipeline)
+- [Assets and Content Pipeline - Models, Meshes, and Textures](en-assets-models-textures)
+- [Assets and Content Pipeline - References, Artifacts, and Caches](en-assets-references)
+- [Rendering, Materials, and Lighting - Rendering Overview](en-rendering-overview)
+- [Rendering, Materials, and Lighting - Cameras, Lights, and Output](en-rendering-cameras-lights)
+- [Rendering, Materials, and Lighting - Materials and ShaderLab](en-rendering-materials)
+- [Rendering, Materials, and Lighting - Graphics Backends and Large-Scene Features](en-rendering-backends)
+- [Large Scenes and Resource Management - Visibility and Occlusion](en-large-scenes-visibility-occlusion)
+- [Large Scenes and Resource Management - LOD and HLOD](en-large-scenes-lod-hlod)
+- [Large Scenes and Resource Management - Residency and Budgets](en-large-scenes-streaming)
+- [Gameplay and Scripting - Scripting Overview](en-scripting-overview)
+- [Gameplay and Scripting - Scripting API Reference](en-scripting-api)
+- [Gameplay and Scripting - Script Debugging and Hot Reload](en-scripting-debugging)
+- [User Interface - UI Overview](en-ui-overview)
+- [User Interface - UI Designer and Editor Extensions](en-ui-designer)
+- [Animation and Characters - Animation Status and Plans](en-animation-roadmap)
+- [Physics and Interaction - Physics Status and Plans](en-physics-roadmap)
+- [Audio, Visual Effects, and Media - Audio and VFX Status and Plans](en-audio-vfx-roadmap)
+- [AI and Networking - AI and Networking Status and Plans](en-ai-networking-roadmap)
+- [Platforms, Builds, and Releases - Platform Support](en-platform-build-platforms)
+- [Platforms, Builds, and Releases - Game Runtime and Asset Manifests](en-platform-build-runtime)
+- [Extending the Engine - Module Structure](en-architecture-modules)
+- [Extending the Engine - Reflection and Serialization](en-architecture-reflection-serialization)
+- [Extending the Engine - Jobs and Threading](en-architecture-jobs-threading)
+- [Extending the Engine - Editor Script Extensions](en-architecture-editor-extensions)
+- [Debugging, Performance, and Quality - Debugging and Testing](en-quality-debugging)
+- [Debugging, Performance, and Quality - Profiling and Graphics Debugging](en-quality-profiling)
+- [Reference - Project Layout and Command Line](en-reference-layout-cli)
+- [Reference - Build Options](en-reference-build-options)
+- [Roadmap - Feature Status Matrix](en-roadmap-index)
 
-| 模块 | 当前能力 |
-| --- | --- |
-| Editor 与项目 | Launcher、Hierarchy、Scene View、Game View、Inspector、Gizmo、命中代理选取、播放控制、Asset Browser。 |
-| 场景与数据 | Scene、GameObject、Component、反射元数据、对象图序列化和 Prefab 工作流。 |
-| 渲染 | 显式 RHI、FrameGraph、前向与延迟场景路径、GBuffer、clustered lighting、decal、天空盒、透明物体与 Editor 输出。 |
-| 材质 | StandardPBR、ShaderLab、材质参数/关键字/渲染队列、Material Editor 和材质球预览。 |
-| 资产 | glTF / FBX 导入、网格 LOD、纹理颜色空间与 Mip/压缩构建、材质/ShaderLab 工件、缩略图和异步预览。 |
-| 脚本 | CoreCLR C# 与 Lua 共用原生 ABI；组件生命周期、输入、时间、场景和对象 API。 |
-| 原生基础设施 | MetaParser 反射生成、JobSystem、线程化 Render/RHI 生命周期、Profiling facade。 |
+## Repository
 
-## 平台与图形后端
-
-| 平台 | 默认图形后端 | 当前说明 |
-| --- | --- | --- |
-| Windows | DX12 | 当前已验证的显式 RHI 运行时主线。 |
-| Linux / WSL | Vulkan 1.1 | 当前已验证的显式 RHI 运行时主线；WSLg 是维护中的验证基线。 |
-| macOS | Metal | 工程包含原生 Metal 后端和默认构建目标；Apple 运行时验证按平台单独维护。 |
-| DX11 / OpenGL | 非主线 | 代码仍在迁移，当前会被显式限制，不应作为项目交付目标。 |
-
-更多背景和限制见 [[渲染架构]]。
-
-## 文档范围
-
-本 Wiki 是导航和操作手册层。以下内容继续保留在主仓库，便于与代码、提交和测试结果一起审阅：
-
-- Docs/superpowers/plans 与 Docs/superpowers/specs 下的计划和设计稿；
-- RenderDoc、HZB 等依赖特定提交/后端的验证记录；
-- CI、性能测试和构建细节的完整证据。
-
-源码主页、许可和贡献要求请见：
-
-- [Nullus GitHub 仓库](https://github.com/NullusEngine/Nullus)
+- [Source code](https://github.com/NullusEngine/Nullus)
 - [README](https://github.com/NullusEngine/Nullus/blob/main/README.md)
-- [CONTRIBUTING](https://github.com/NullusEngine/Nullus/blob/main/CONTRIBUTING.md)
-- [LICENSE](https://github.com/NullusEngine/Nullus/blob/main/LICENSE)
+- [Contributing](https://github.com/NullusEngine/Nullus/blob/main/CONTRIBUTING.md)
+- [License](https://github.com/NullusEngine/Nullus/blob/main/LICENSE)
+
+Documentation source lives in `Docs/` in the repository. Edit it there; this wiki is regenerated automatically.
