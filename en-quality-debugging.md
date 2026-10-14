@@ -99,7 +99,9 @@ On 2026-10-14, `NullusUnitTests`, `Editor`, and `Launcher` were rebuilt successf
 
 Of 496 selected tests covering Prefabs, UI, the script runtime, editor scripting, Launcher, object graphs, and asset databases, 490 passed and 6 were skipped for environment or explicit feature switches. The 13 shader-related cases passed after setting the repository's DXC path. These tests exercise native/managed contracts; they do not replace the complete desktop interaction workflow.
 
-The full desktop exercise, backend shutdown stability, and documentation publishing on `main` require separate acceptance. Commands, log locations, skip reasons, and Wiki synchronization results are recorded in the repository's `Tools/Docs/ACCEPTANCE.md`. This is evidence for this run, not a support claim for other platforms.
+The current Debug Editor completed OBJ import, generated resources and an instance, activated a C# assembly, and produced a DX12 frame readback in an isolated project. Separate 30-frame and readback runs both exited naturally with code 0. The first run combined both validation modes and waited during shutdown; thread stacks were saved. Passing the separate runs does not close that combined-path issue.
+
+The full desktop exercise, shutdown on the combined path, and documentation publishing on `main` require separate acceptance. Commands, log locations, skip reasons, and Wiki synchronization results are recorded in the repository's `Tools/Docs/ACCEPTANCE.md`. This is evidence for this run, not a support claim for other platforms.
 
 ## Further reading
 
