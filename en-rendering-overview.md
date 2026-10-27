@@ -97,6 +97,8 @@ DX12 and Vulkan default to `tasks`, while Metal stays on `dedicated_thread` unti
 
 ## Next steps
 
+- [Distance Fields](en-rendering-distance-fields) covers DX12 mesh/global fields, import settings, and diagnostics.
+
 - [Cameras, Lights, and Output](en-rendering-cameras-lights) renders the scene.
 - [Materials and ShaderLab](en-rendering-materials) authors shaders and materials.
 - [Graphics Backends and Large-Scene Features](en-rendering-backends) covers the backend matrix and large-scene details.

@@ -28,6 +28,7 @@
   - [相机、光源与画面输出](zh-CN-rendering-cameras-lights)
   - [材质与 ShaderLab](zh-CN-rendering-materials)
   - [图形后端与大场景特性](zh-CN-rendering-backends)
+  - [距离场](zh-CN-rendering-distance-fields)
 - **大场景与资源管理**
   - [可见性与遮挡剔除](zh-CN-large-scenes-visibility-occlusion)
   - [LOD 与 HLOD](zh-CN-large-scenes-lod-hlod)
@@ -41,15 +42,19 @@
   - [UI Designer 与编辑器扩展](zh-CN-ui-designer)
 - **动画与角色**
   - [动画现状与规划](zh-CN-animation-roadmap)
+  - [动画制作工作流](zh-CN-animation-workflow)
+  - [动画验证](zh-CN-animation-validation)
 - **物理与交互**
   - [物理现状与规划](zh-CN-physics-roadmap)
 - **音频、特效与媒体**
   - [音频与特效现状及规划](zh-CN-audio-vfx-roadmap)
+  - [粒子制作工作流](zh-CN-audio-vfx-particles)
 - **AI 与联网**
   - [AI 与联网现状及规划](zh-CN-ai-networking-roadmap)
 - **平台、构建与发布**
   - [平台支持矩阵](zh-CN-platform-build-platforms)
   - [Game 运行时与资产清单](zh-CN-platform-build-runtime)
+  - [Player 打包与分发](zh-CN-platform-build-packaging)
 - **扩展与引擎架构**
   - [模块结构](zh-CN-architecture-modules)
   - [反射与序列化](zh-CN-architecture-reflection-serialization)
@@ -91,6 +96,7 @@
   - [Cameras, Lights, and Output](en-rendering-cameras-lights)
   - [Materials and ShaderLab](en-rendering-materials)
   - [Graphics Backends and Large-Scene Features](en-rendering-backends)
+  - [Distance Fields](en-rendering-distance-fields)
 - **Large Scenes and Resource Management**
   - [Visibility and Occlusion](en-large-scenes-visibility-occlusion)
   - [LOD and HLOD](en-large-scenes-lod-hlod)
@@ -104,15 +110,19 @@
   - [UI Designer and Editor Extensions](en-ui-designer)
 - **Animation and Characters**
   - [Animation Status and Plans](en-animation-roadmap)
+  - [Animation Authoring Workflow](en-animation-workflow)
+  - [Animation Validation](en-animation-validation)
 - **Physics and Interaction**
   - [Physics Status and Plans](en-physics-roadmap)
 - **Audio, Visual Effects, and Media**
   - [Audio and VFX Status and Plans](en-audio-vfx-roadmap)
+  - [Particle Authoring Workflow](en-audio-vfx-particles)
 - **AI and Networking**
   - [AI and Networking Status and Plans](en-ai-networking-roadmap)
 - **Platforms, Builds, and Releases**
   - [Platform Support](en-platform-build-platforms)
   - [Game Runtime and Asset Manifests](en-platform-build-runtime)
+  - [Player Packaging and Distribution](en-platform-build-packaging)
 - **Extending the Engine**
   - [Module Structure](en-architecture-modules)
   - [Reflection and Serialization](en-architecture-reflection-serialization)

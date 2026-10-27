@@ -29,6 +29,8 @@ Status describes **capability**, not validation scope. An "implemented" capabili
 | HZB occlusion | Partial | Conservatively enabled on DX12 by capability; other backends unvalidated | Same page |
 | Resource residency | Partial | Budgets and deduplication exist; streaming world loading does not | [Residency and Budgets](en-large-scenes-streaming) |
 | Render paths | Implemented | Forward and deferred, FrameGraph driven | [Rendering Overview](en-rendering-overview) |
+| Material authoring | Partial | Material Editor, ShaderGraph, Working/Saved/Applied, and compilation snapshots; device and interactive acceptance are separate | [Materials and ShaderLab](en-rendering-materials) |
+| Distance fields | Partial | Static Mesh/Global Distance Fields, paging, and diagnostics; currently DX12 only | [Distance Fields](en-rendering-distance-fields) |
 | Shader workflow | Implemented | HLSL single source, ShaderLab properties and variants | [Materials and ShaderLab](en-rendering-materials) |
 | Graphics backends | Partial | DX12 and Vulkan primary; native Metal; DX11 and OpenGL gated | [Graphics Backends and Large-Scene Features](en-rendering-backends) |
 | Threaded rendering | Implemented | Game / Render / RHI lanes, three RHI thread modes | [Jobs and Threading](en-architecture-jobs-threading) |
@@ -37,7 +39,7 @@ Status describes **capability**, not validation scope. An "implemented" capabili
 | Object graph serialization | Implemented | One format shared by scenes and Prefabs | Same page |
 | C# scripting | Implemented | CoreCLR, hot reload, debugger attach | [Scripting Overview](en-scripting-overview) |
 | Lua scripting | Implemented | Lua 5.4, optional LuaPanda debugging | Same page |
-| Scripting API coverage | Partial | Objects, components, camera, light, UI, time, input; no physics/audio/asset loading | [Scripting API Reference](en-scripting-api) |
+| Scripting API coverage | Partial | Objects, components, camera, light, UI, animation/particle controls, collider settings; general physics queries, audio, and asset loading remain incomplete | [Scripting API Reference](en-scripting-api) |
 | UI runtime | Implemented | UIDocument, layout, input routing, data binding, signals, localization | [UI Overview](en-ui-overview) |
 | UI animation | Partial | Opacity tracks only | Same page |
 | UI Designer | Implemented | Open and edit UI documents in the editor | [UI Designer and Editor Extensions](en-ui-designer) |
@@ -45,18 +47,19 @@ Status describes **capability**, not validation scope. An "implemented" capabili
 | Profiling | Implemented | Shared markers, Tracy, Timeline Profiler | [Profiling and Graphics Debugging](en-quality-profiling) |
 | RenderDoc integration | Implemented | In-app capture, runner, capture analysis | Same page |
 | Test system | Implemented | Behavior tests, performance tests, reflection smoke | [Debugging and Testing](en-quality-debugging) |
-| Skeletal animation | Partial | Skeleton, skin, and clip artifacts are preserved; no runtime skinning component | [Animation Status and Plans](en-animation-roadmap) |
-| Physics | Planned | No rigid bodies, collisions, queries, or character controller | [Physics Status and Plans](en-physics-roadmap) |
+| Skeletal animation | Partial | Animator, GPU skinning, states, BlendSpace, Workbench, and cooking; advanced character features and full acceptance remain incomplete | [Animation Authoring Workflow](en-animation-workflow) |
+| Physics | Partial | PhysX static colliders and native scene queries; no dynamic rigid bodies or character controller | [Physics Status and Plans](en-physics-roadmap) |
 | Audio | Planned | `Audio` artifact type exists; no playback implementation | [Audio and VFX Status and Plans](en-audio-vfx-roadmap) |
-| Particles and post-processing | Planned | No particle system or post-processing stack | Same page |
+| Particles | Partial | CPU/GPU emitters, module stacks, whole-system preview, Sprite/Mesh, and cooking; full features and platform acceptance remain incomplete | [Particle Authoring Workflow](en-audio-vfx-particles) |
+| Post-processing | Planned | No general post-processing stack | [Audio and VFX Status and Plans](en-audio-vfx-roadmap) |
 | Video and timeline | Planned | No implementation | Same page |
 | Gameplay AI foundation | Partial | Native state machine and pushdown automaton, not exposed to scripts | [AI and Networking Status and Plans](en-ai-networking-roadmap) |
 | Navigation and behavior trees | Planned | No implementation | Same page |
 | Networking | Planned | No transport, sessions, or replication | Same page |
-| Packaging and distribution | Planned | Build actions and artifacts exist; no final container or installer | [Game Runtime and Asset Manifests](en-platform-build-runtime) |
+| Packaging and distribution | Partial | Build Profiles, dependencies, cooking, `.npak`, and desktop Players; installers and automatic updates remain incomplete | [Player Packaging and Distribution](en-platform-build-packaging) |
 | Terrain and world partitioning | Long-term | Depends on residency and geometry query infrastructure | [Residency and Budgets](en-large-scenes-streaming) |
 | 2D tooling | Long-term | No sprites, 2D physics, or 2D animation | This page |
-| Visual scripting | Long-term | No node graph system | This page |
+| Visual scripting | Long-term | Specialized material, animation, and particle graphs; no gameplay visual scripting | This page |
 | Plugin ecosystem | Long-term | Editor script extensions exist; no third-party distribution model | [Editor Script Extensions](en-architecture-editor-extensions) |
 | Mobile and XR | Long-term | Outside the current build and backend targets | [Platform Support](en-platform-build-platforms) |
 
@@ -65,7 +68,7 @@ Status describes **capability**, not validation scope. An "implemented" capabili
 Most planned work converges on a small set of foundations:
 
 1. **Geometric queries** serve physics, AI navigation, and editor picking.
-2. **A runtime skinning component** is the prerequisite for animation, character control, and part of particle work.
+2. **Scalable pose evaluation and character budgets** determine how animation expands to multi-character scenes.
 3. **Platform backend abstraction** decides whether audio, video, and mobile can integrate consistently.
 4. **Residency and budgets** decide whether terrain, world partitioning, and streaming are feasible.
 5. **Asset types and serialization** are the common entry point for every new editor-side feature.

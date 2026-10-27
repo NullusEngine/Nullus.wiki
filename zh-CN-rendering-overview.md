@@ -99,4 +99,5 @@ DX12 与 Vulkan 默认 `tasks`，Metal 在完成线程归属与并发提交验�
 
 - [相机、光源与画面输出](zh-CN-rendering-cameras-lights)：把场景渲染出来。
 - [材质与 ShaderLab](zh-CN-rendering-materials)：写自己的着色器与材质。
+- [距离场](zh-CN-rendering-distance-fields)：生成模型场、分页全局场与调试显示。
 - [图形后端与大场景特性](zh-CN-rendering-backends)：后端支持矩阵与大场景优化细节。
