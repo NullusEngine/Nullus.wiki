@@ -10,10 +10,12 @@
 - **安装与快速入门**
   - [环境准备与构建](zh-CN-getting-started-build)
   - [第一个项目](zh-CN-getting-started-first-project)
+  - [2D Core 制作入口](zh-CN-getting-started-2d-core)
 - **使用编辑器**
   - [编辑器工作区](zh-CN-editor-workspace)
   - [视口操作与快捷键](zh-CN-editor-interaction)
   - [编辑器与项目设置](zh-CN-editor-settings)
+  - [Sprite Editor](zh-CN-editor-sprite-editor)
 - **场景与对象**
   - [场景、GameObject 与组件](zh-CN-scene-objects)
   - [生命周期与激活状态](zh-CN-scene-lifecycle)
@@ -60,6 +62,7 @@
   - [反射与序列化](zh-CN-architecture-reflection-serialization)
   - [任务系统与线程模型](zh-CN-architecture-jobs-threading)
   - [编辑器脚本扩展](zh-CN-architecture-editor-extensions)
+  - [开发、安装和发布 Nullus 插件](zh-CN-architecture-plugins)
 - **调试、性能与质量**
   - [调试与测试](zh-CN-quality-debugging)
   - [性能分析与图形调试](zh-CN-quality-profiling)
@@ -78,10 +81,12 @@
 - **Install and Quick Start**
   - [Environment and Build](en-getting-started-build)
   - [Your First Project](en-getting-started-first-project)
+  - [2D Core Authoring Entry Point](en-getting-started-2d-core)
 - **Using the Editor**
   - [Editor Workspace](en-editor-workspace)
   - [Viewport Controls and Shortcuts](en-editor-interaction)
   - [Editor and Project Settings](en-editor-settings)
+  - [Sprite Editor](en-editor-sprite-editor)
 - **Scenes and Objects**
   - [Scenes, GameObjects, and Components](en-scene-objects)
   - [Lifecycle and Activation](en-scene-lifecycle)
@@ -128,6 +133,7 @@
   - [Reflection and Serialization](en-architecture-reflection-serialization)
   - [Jobs and Threading](en-architecture-jobs-threading)
   - [Editor Script Extensions](en-architecture-editor-extensions)
+  - [Developing, Installing, and Publishing Nullus Plugins](en-architecture-plugins)
 - **Debugging, Performance, and Quality**
   - [Debugging and Testing](en-quality-debugging)
   - [Profiling and Graphics Debugging](en-quality-profiling)
