@@ -2,7 +2,7 @@
 
 > [中文](zh-CN-architecture-jobs-threading) | **English** | [Docs](Home) | [Repository](https://github.com/NullusEngine/Nullus)
 
-Nullus retains two logical layers sharing one compute scheduler: **JobSystem** executes jobs and owns the worker pool; **TaskGraph** manages dependencies and named execution queues. Blocking background I/O has a separately budgeted pool. The unification audit, contracts, and examples are recorded in `Docs/TaskSystemUnification.md`.
+Nullus retains two logical layers sharing one compute scheduler: **JobSystem** executes jobs and owns the worker pool; **TaskGraph** manages dependencies and named execution queues. Blocking background I/O has a separately budgeted pool.
 
 ## JobSystem
 

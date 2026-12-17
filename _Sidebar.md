@@ -14,8 +14,10 @@
 - **使用编辑器**
   - [编辑器工作区](zh-CN-editor-workspace)
   - [视口操作与快捷键](zh-CN-editor-interaction)
+  - [Frame Debugger](zh-CN-editor-frame-debugger)
   - [编辑器与项目设置](zh-CN-editor-settings)
   - [Sprite Editor](zh-CN-editor-sprite-editor)
+  - [Sprite 排序](zh-CN-editor-sprite-sorting)
 - **场景与对象**
   - [场景、GameObject 与组件](zh-CN-scene-objects)
   - [生命周期与激活状态](zh-CN-scene-lifecycle)
@@ -43,16 +45,11 @@
   - [UI 系统概览](zh-CN-ui-overview)
   - [UI Designer 与编辑器扩展](zh-CN-ui-designer)
 - **动画与角色**
-  - [动画现状与规划](zh-CN-animation-roadmap)
   - [动画制作工作流](zh-CN-animation-workflow)
-  - [动画验证](zh-CN-animation-validation)
 - **物理与交互**
-  - [物理现状与规划](zh-CN-physics-roadmap)
+  - [物理与交互概览](zh-CN-physics-overview)
 - **音频、特效与媒体**
-  - [音频与特效现状及规划](zh-CN-audio-vfx-roadmap)
   - [粒子制作工作流](zh-CN-audio-vfx-particles)
-- **AI 与联网**
-  - [AI 与联网现状及规划](zh-CN-ai-networking-roadmap)
 - **平台、构建与发布**
   - [平台支持矩阵](zh-CN-platform-build-platforms)
   - [Game 运行时与资产清单](zh-CN-platform-build-runtime)
@@ -60,6 +57,7 @@
 - **扩展与引擎架构**
   - [模块结构](zh-CN-architecture-modules)
   - [反射与序列化](zh-CN-architecture-reflection-serialization)
+  - [反射元数据与标签](zh-CN-architecture-reflection-metadata)
   - [任务系统与线程模型](zh-CN-architecture-jobs-threading)
   - [编辑器脚本扩展](zh-CN-architecture-editor-extensions)
   - [开发、安装和发布 Nullus 插件](zh-CN-architecture-plugins)
@@ -69,7 +67,7 @@
 - **参考手册**
   - [目录结构与命令行](zh-CN-reference-layout-cli)
   - [构建选项](zh-CN-reference-build-options)
-- **示例与发展路线**
+- **示例与功能状态**
   - [最小完整示例](zh-CN-roadmap-minimal-example)
   - [功能状态矩阵](zh-CN-roadmap-index)
 
@@ -85,8 +83,10 @@
 - **Using the Editor**
   - [Editor Workspace](en-editor-workspace)
   - [Viewport Controls and Shortcuts](en-editor-interaction)
+  - [Frame Debugger](en-editor-frame-debugger)
   - [Editor and Project Settings](en-editor-settings)
   - [Sprite Editor](en-editor-sprite-editor)
+  - [Sprite Sorting](en-editor-sprite-sorting)
 - **Scenes and Objects**
   - [Scenes, GameObjects, and Components](en-scene-objects)
   - [Lifecycle and Activation](en-scene-lifecycle)
@@ -114,16 +114,11 @@
   - [UI Overview](en-ui-overview)
   - [UI Designer and Editor Extensions](en-ui-designer)
 - **Animation and Characters**
-  - [Animation Status and Plans](en-animation-roadmap)
   - [Animation Authoring Workflow](en-animation-workflow)
-  - [Animation Validation](en-animation-validation)
 - **Physics and Interaction**
-  - [Physics Status and Plans](en-physics-roadmap)
+  - [Physics and Interaction Overview](en-physics-overview)
 - **Audio, Visual Effects, and Media**
-  - [Audio and VFX Status and Plans](en-audio-vfx-roadmap)
   - [Particle Authoring Workflow](en-audio-vfx-particles)
-- **AI and Networking**
-  - [AI and Networking Status and Plans](en-ai-networking-roadmap)
 - **Platforms, Builds, and Releases**
   - [Platform Support](en-platform-build-platforms)
   - [Game Runtime and Asset Manifests](en-platform-build-runtime)
@@ -131,6 +126,7 @@
 - **Extending the Engine**
   - [Module Structure](en-architecture-modules)
   - [Reflection and Serialization](en-architecture-reflection-serialization)
+  - [Reflection Metadata and Tags](en-architecture-reflection-metadata)
   - [Jobs and Threading](en-architecture-jobs-threading)
   - [Editor Script Extensions](en-architecture-editor-extensions)
   - [Developing, Installing, and Publishing Nullus Plugins](en-architecture-plugins)
@@ -140,7 +136,7 @@
 - **Reference**
   - [Project Layout and Command Line](en-reference-layout-cli)
   - [Build Options](en-reference-build-options)
-- **Examples and Roadmap**
+- **Examples and Feature Status**
   - [Minimal Complete Example](en-roadmap-minimal-example)
   - [Feature Status Matrix](en-roadmap-index)
 

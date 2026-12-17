@@ -1,8 +1,8 @@
-# 物理现状与规划
+# 物理与交互概览
 
-> **中文** | [English](en-physics-roadmap) | [Docs](Home) | [Repository](https://github.com/NullusEngine/Nullus)
+> **中文** | [English](en-physics-overview) | [Docs](Home) | [Repository](https://github.com/NullusEngine/Nullus)
 
-当前状态为**部分实现**：3D 使用 PhysX 5.6.1，已实现刚体与独立形状所有权、复合碰撞、基础动力学、查询及碰撞事件聚合；2D 已接入 Box2D 3.2.0，提供独立世界、基础刚体、碰撞体和原生查询。完整资源、角色、约束、脚本 API 与编辑器验收仍未完成。
+3D 使用 PhysX 5.6.1，提供刚体与独立形状所有权、复合碰撞、动力学、查询及碰撞事件聚合；2D 使用独立的 Box2D 3.2.0 世界，提供刚体、碰撞体、形状查询及接触/Trigger 事件聚合。两个维度均支持碰撞矩阵、忽略刚体对、睡眠/唤醒事件、约束及角色控制器。2D 单向面已接入普通与连续接触预处理。
 
 ## 静态碰撞体
 
@@ -30,8 +30,8 @@ Edge 恰好使用两个顶点，双面碰撞。Chain 使用 2–257 个开放顶
 轮廓及辅助顶点间距至少为 0.01 米。查询返回真实凸片或线段及 `QueryHit2D.subShapeId`；
 构建器在每份几何修订内从 1 编号。`GetShapeHandles()` 返回全部成员，`IsQueryReady()`
 检查每个句柄。Vertices、Loop 作为配置保存和克隆。自动化覆盖真实质量/冲量、凹形查询、
-单向碰撞、接缝滑动、子对象变换和整组生命周期。多边形绘制工具、多轮廓 Composite、孔洞、
-Tilemap 集成及实际 Inspector 操作仍待完成。
+单向碰撞、接缝滑动、子对象变换和整组生命周期。多边形绘制工具、Composite/孔洞组件创作、
+Tilemap 内容集成及实际 Inspector 操作仍待完成；原生 Composite 生成接口已独立提供。
 
 同一 Rigidbody 可以关联自身及子对象上的多个 Collider；嵌套 Rigidbody 开始独立的刚体。没有 Rigidbody 的 Collider 创建静态体。同一对象不能同时由 2D 和 3D Rigidbody 驱动。2D 模拟只修改 XY 和绕 Z 的旋转，保留 Z 位置；Sprite 像素到世界单位的 PPU 转换由 2D 内容模块负责。
 
@@ -51,12 +51,39 @@ Tilemap 集成及实际 Inspector 操作仍待完成。
 
 `PhysicsWorld2D` 提供安全的 Body/Shape 句柄、复合刚体、质量/密度、力与冲量、CCD、运动锁、睡眠，以及 Raycast、RaycastAll、CircleCast 和 OverlapCircle。角度及角速度的原生单位是弧度。Overlap 只返回对象身份；读取 `QueryHit2D` 的接触位置和法线前检查 `hasPointAndNormal`。
 
+2D 读取视图还提供 SweepShape/SweepShapeAll/SweepShapeNonAlloc，以及
+OverlapShape/OverlapShapeNonAlloc，支持圆、盒、Y 轴胶囊、经过验证的凸轮廓，或现有实心
+形状模板。GetShapeWorldPose 返回含局部偏移和坐标系的最近提交姿态；查询自动排除来源
+刚体及其兄弟 Collider。Edge/Chain 可作为目标，作为来源体积则返回 UnsupportedGeometry。
+非法或失效输入会在进入后端查询前被检查。
+
+新增 ShapeQueryHit2D 携带 initialOverlap 和接触数据有效性标记，原有结果布局保持兼容。
+初始接触的扫掠距离为零，接触点、法线不可用；includeInitialOverlaps=false 可忽略这些结果。
+调用方缓冲返回 count、total、truncated，并保留最近命中；空缓冲可统计容量。角度使用
+几何弧度，长度使用米，并遵循后端接触容差。PhysicsQueries2D 的 C++ 适配通过保留的读取
+视图查询某个真实 Collider 子形状，不会自动同步或推进模拟。查询结果缓冲的完整 C#/Lua
+绑定仍需后续实施；角色移动层使用同一原生几何和过滤规则。
+
 两个维度均可用 `BeginMutationBatch()` 批量提交修改，阻止查询读取重建过程的中间状态。先释放同线程的 ReadAccess，再修改世界。
 原生 `PhysicsCommandBuffer` 可先记录刚体创建、形状装配/替换、动力学配置和释放，再按顺序批量提交；输入几何由队列持有，结果票据检查队列身份和世代。接触回调中新增/删除组件或提交运动命令会延迟到安全边界，`Scene::TrySyncTransforms()` 在该回调范围内返回 false。回调可以继续使用已持有的查询视图；直接修改原生世界仍须先释放视图。Stop 会清空未消费的运动命令并释放旧世界中的对象。
 原生世界重力和 Box2D 求解子步也遵循这一提交边界。回调中调用 `Scene::Stop()` 会记录停止请求，在安全同步后停止并取消本帧剩余补跑步骤。场景管理器在回调内拒绝立即加载、卸载或丢弃当前场景；可用 `LoadAndPlayDelayed` 排队，待回调返回后执行 `Update()`。自动化验证覆盖了双维度 Prefab 对象图实例、Collider 重挂父级、嵌套动态刚体独立姿态，以及保存后的运行场景反复替换；完整 Prefab 资产和编辑器鼠标操作仍需单独验收。
 两者还提供调用方数组查询：RaycastNonAlloc 和对应 Overlap NonAlloc，返回已写入数、总命中数及 truncated 标记。射线容量不足时保留最近命中，空数组可统计所需容量。两个原生世界支持状态捕获/恢复，要求世界、形状拓扑及动力学配置未改变；该功能不恢复求解缓存，也不承诺跨平台严格确定性。
 
-3D 接触事件按 Collider 对合并复合子形状，每步最多一次 Stay，睡眠接触也保留此契约。事件包含步索引、双方身份及最多四个真实接触采样；读取接触数据前检查 hasContactData。完整脚本碰撞数据接口仍待接入。
+两个维度的接触与 Trigger 都按 Collider 对合并复合子形状，派发 Enter、每步最多一次
+Stay 和 Exit；睡眠接触保留 Stay。事件包含步索引和代表子形状身份。活动 3D 接触最多
+提供四个真实采样，2D 最多两个，并分别标明接触和冲量数据是否有效；Trigger、睡眠及
+Exit 的采样可能不可用。2D 冲量来自后端最后一次求解采样，不是整步累加值。两个世界
+还提供步末动态刚体的睡眠/唤醒变化。Engine C++ 在姿态回写后派发，每个监听器调用前
+重新检查身份，支持回调移除监听器和删除对象，并在请求 Stop 后停止后续派发。
+完整 C#/Lua 事件数据接口仍待接入。
+
+ScenePhysicsCollision.h 的 GetSceneCollisionSettings/SetSceneCollisionSettings
+提供独立的 32 层模拟碰撞矩阵，默认全部允许，随场景保存和克隆，并在安全同步时应用。
+CollisionLayerMatrix::Set 接受两个 0–31 层索引，同时更新两个方向；Collider 原有的
+Layers/Collision Mask 仍参与过滤。IgnoreSceneCollision 可排队忽略同维度刚体对，
+覆盖复合形状和 Trigger；这些临时关系在 Stop 时清空，不保存原生句柄。查询保留原有
+过滤语义，模拟中不碰撞的几何仍可被射线和形状查询命中。专用矩阵 Inspector 控件和
+实际编辑器交互仍待验收。
 
 ## 物理资源与离线烘焙
 
@@ -64,7 +91,14 @@ Tilemap 集成及实际 Inspector 操作仍待完成。
 
 源文件使用 JSON `version: 1`。材质可分别配置 `staticFriction`、`dynamicFriction`、`restitution`、`friction2D` 和 `restitution2D`；`frictionCombine`、`restitutionCombine` 的 average/minimum/multiply/maximum 作用于 3D，2D 使用 Box2D 自身的系数混合。最小材质文件为 `{"version":1}`。
 
+物理材质的旧值文件和 `AssetDefinition` 格式使用同一反射定义与校验；编译和源内容哈希
+使用同一份捕获的数据。
+
 碰撞资源支持 `kind: "convex"` 的三维点集、`"triangle"` 的顶点/索引，以及 `"heightfield"` 的米制行列采样。可配置 `bakeScale`、顶点焊接参数和凸包顶点上限。网格镜像在 Cook 时修正三角形朝向；高度场要求正缩放。运行时加载已经烘焙的数据，并在共享同一资源的世界间复用原生几何。三角网格和高度场仍仅支持静态、非 Trigger 碰撞体；动态凸网格可正常参与求解。组件上的网格镜像需先烘焙，非法输入和不支持的变换保留原有效形状并报告诊断。
+
+`.collisionmesh` 的旧值文件和 `AssetDefinition` 格式共用反射定义与 Cook。类型、缩放、
+焊接和高度场间距等设置使用生成的反射元数据；顶点、索引和高度采样由物理资产代码处理。
+当前没有用于编辑这些批量几何数据的专用界面。
 
 缓存区分源 GUID、内容、烘焙参数、元数据、后端版本和目标平台。取消任务或源数据过期时保留上一份有效工件。原生碰撞 Cook 要求匹配的本机 OS/CPU，跨平台或跨架构请求明确失败；实际平台验证仍分别记录。加载器核对工件 SHA-256、类型、GUID/fileID、版本和运行目标，场景只保存引用。
 
@@ -83,6 +117,11 @@ Tilemap 集成及实际 Inspector 操作仍待完成。
 ]}
 ```
 
+现有的上述值文件和带 `AssetDefinition` 外壳的源文件都由同一个反射定义读取。
+共用编辑会话保存时写入 `AssetDefinition` 格式；旧值格式仍可导入和 Cook。子形状的
+普通字段及网格、材质引用使用反射序列化和依赖收集，几何类型与物理构造保留专用处理。
+该编辑会话已通过自动化测试，Asset Browser / Inspector 的实际接线和交互仍待完成。
+
 type 支持 box、sphere、capsule、cylinder、mesh。可选 rotation 为 X/Y/Z/W 四元数，
 position、scale 使用 Collider 的局部米制坐标。网格通过 `"mesh":{"guid":"..."}`
 引用 `.collisionmesh`，每个子形状可用 `"material":{"guid":"..."}` 引用 `.physmat`
@@ -96,21 +135,85 @@ position、scale 使用 Collider 的局部米制坐标。网格通过 `"mesh":{"
 代表性接触对子形状。源文件重排不改变子形状 ID，替换成功后旧原生句柄失效；刚体正常旋转
 保持几何组。专用资源创作界面、拖放、Undo/Redo 和实际编辑器交互验收仍待完成。
 
+## Composite 与 Tilemap 碰撞输入
+
+原生 `BuildComposite2D` 已支持合并多个带显式孔洞的多边形，保留空区，并避免重叠部分
+重复计入质量。源轮廓接受顺逆时针，非法、接触或嵌套的孔洞会被拒绝。烘焙网格为
+0.1 毫米，沿用 0.01 米轮廓间距限制，输出通过后端检查的凸片及本次几何修订的规范编号。
+
+`TilemapCollision2D` 已提供物理侧输入接口：稳定来源 GUID、不可变分块修订、米制格尺寸、
+每格轮廓及变换、已解析材质身份与物理/过滤属性。同属性相邻格可跨已加载块合并。
+脏块和删除通知使旧后台结果失效，删除修订防止旧数据重新出现。先捕获输入，再交给
+TaskGraph 构建，最后在场景安全同步阶段发布；失败时保留整组旧碰撞体。目前每次修改
+重建该来源的已加载块，局部脏区优化仍待性能阶段完成。
+
+该接口最多处理 64 个已加载块、4096 格和 4096 个输出形状，拥有一个静态体，清空或
+销毁时释放。内容模块负责解析材质，并在提交前把像素转换为米。`oneWay=true` 已发布为
+原生单向面，合并分组包含变换后的支撑方向；同一格不能同时是 Trigger 和单向面。
+当前仓库没有 Tilemap/TileSet 内容组件；编辑绘制、保存
+重载、Undo/Redo、场景组件适配、脚本和完整 2D Platformer 继续保持 **Partial**，直到
+真实集成与交互验收完成。
+
+## 约束与关节
+
+反射组件入口为 Physics/Joint 和 Physics 2D/Joint，关联自身或最近活动父级的同维度
+Rigidbody。3D 支持 Fixed、Hinge、Distance、Slider、Point、Cone/Twist、Six DOF 和
+Spring；2D 支持 Distance、Revolute、Prismatic、Weld、Motor、Wheel、Drag、Rope。
+这些约束使用原生 SDK 求解，限制、马达、弹簧和断裂阈值作为配置保存，不保存运行时句柄。
+
+重建 Editor 后，在 Rigidbody 所在对象或子对象添加 Joint。Use World Anchor 默认开启；
+连接其他刚体时关闭它并指定 Connected Body。该显式选择会随场景保存，引用丢失后不会
+自动变成世界固定点。Anchor 使用所属刚体坐标系的米制位置，不直接使用 Sprite 像素或
+子对象的渲染缩放。角度使用弧度，3D 局部坐标系旋转使用四元数。Hinge 绕局部 X 轴旋转，
+Slider/Prismatic 沿该轴移动。D6 可分别驱动平移、Twist、两个 Swing 轴或 SLERP；
+SLERP 要求角轴未锁定，且不能与 Swing/Twist 驱动同时开启。
+
+Drag 使用 Box2D 3.2 Motor Joint 的位置弹簧并保留自由旋转。Rope 在最大长度内保持松弛，
+遵循后端 0.005 米的最小距离。配置在安全同步阶段应用；同类型修改保持关节身份，类型或
+连接对象变化时替换约束。禁用、删除和 Stop 安全释放资源。断裂只报告一次，没有其他关节
+阻止时恢复双方碰撞，并保持断裂，直到显式 Repair、重新启用或下一次 Play。
+
+原生 GetJointState 提供最近提交的 Anchor 和反力有效性；睡眠、新建及恢复状态后没有
+新的反力采样。C++ 通过 GetPhysicsEvents(scene).jointBreaks3D/2D 在姿态回写后接收
+断裂事件，逐监听器检查身份并响应 Stop。完整 C#/Lua 事件接口、专用关节 Gizmos/布局、
+实际编辑与 Undo 操作、Player 和其他平台仍需独立验收。
+
+## 角色控制器与单向平台
+
+重建后注册的组件入口为 **Physics/Character Controller** 和
+**Physics 2D/Character Controller**。Transform 位置表示胶囊脚底；配置包含总高度、
+半径、接触/台阶/贴地距离、最大坡度（度）、重力和速度/推力限制、层与 Mask，以及移动
+平台继承。碰撞胶囊始终沿世界 Y 轴直立，保留表现旋转。同一对象只能启用一个刚体或
+角色运动控制器，跨 2D/3D 检查；角色层级中的额外实体碰撞体需要独立的嵌套 Rigidbody。
+
+C++ Move 输入米/秒的水平速度（3D 为 XZ，2D 为 X）；Jump 排队一次有支撑时的跳跃；
+Teleport 排队脚底位置，可选择保留速度。2D 另有 DropThrough(seconds)。命令在现有
+固定步安全边界消费。原生配置、状态与真实命中事件使用安全句柄；ScenePhysicsCollision.h
+的 characterHits3D/2D 在姿态回写后派发，每个监听器前重新检查身份。完整多语言命中数据
+接口仍待接入。
+
+显式 Transform 编辑会保留速度传送；父级移动不拖动角色的模拟世界姿态。正缩放参与
+胶囊尺寸，3D 要求 X/Z 径向缩放一致，父级要求均匀缩放以安全回写局部姿态。扩张碰到
+实体几何时保留旧胶囊并报告 LastError。场景/Prefab/克隆只保存配置，运行时句柄、命令和
+插值历史不进入文件。可选渲染插值只影响表现快照。
+
+Collider2D 的 One Way 默认关闭；局部法线指定支撑侧，margin 为米制距离，minimum
+normal dot 拒绝背向接触。旋转、缩放和镜像会变换支撑方向；普通和连续接触共用预处理，
+主动下落会立即唤醒并重新过滤已有接触；计时只忽略单向面，角色落到普通实体地面后可立即
+恢复支撑和跳跃。原生查询保持双向。当前自动化证据仅覆盖 Windows；
+专用 Gizmos、Inspector/Undo/预览和实际鼠标操作、外部 Tilemap 编辑联动及完整 Platformer
+继续保持 Partial。
+
 ## 依赖与构建
 
 CMake 固定 PhysX 5.6.1 与 Box2D 3.2.0 的版本和归档校验值，要求 CMake 3.22 及以上。离线配置分别使用 `NLS_PHYSX_SOURCE_DIR`（含 `physx/`）和 `NLS_BOX2D_SOURCE_DIR`（Box2D 源码根目录）。SDK 源码与产物放在构建目录。
 
-物理测试已并入 `NullusUnitTests`，用 `--gtest_filter="Physics*.*"` 聚焦。
-用例覆盖两个后端、固定步时钟、共享 TaskGraph、查询原子性、场景、序列化和对象释放。测试通过不代表其他平台或交互验收完成。
+用 `ctest --test-dir Build-tests -C Debug -L physics --output-on-failure` 运行物理后端、场景和集成测试。Play 会话用例由 `NullusUnitTests` 执行。
+`NullusPhysicsTests` 独立验证 Physics/Math/Base 原生边界及 Composite/Tilemap，
+不依赖 Engine、渲染器或窗口。
+用例覆盖两个后端、固定步时钟、共享 TaskGraph、查询原子性、场景、序列化和对象释放。
 
-## 尚未实现
-
-- 完整 3D 资源创作界面、模型自动生成碰撞、约束与角色控制器。
-- 2D 多轮廓 Composite 与孔洞、Tilemap 碰撞、完整形状查询脚本接口及单向平台。
-- 完整碰撞数据的脚本接口、2D 事件绑定、物理调试面板、Gizmos 和插值的可视化验收。
-- 布娃娃、载具、破碎、浮力及可选 CUDA 软体/布料模块。
-
-默认固定步长为 1/60 秒，每帧最多 8 步、累计上限 0.25 秒；Box2D 求解子步独立配置，默认 4。播放单步恰好推进一个固定步，包括 TimeScale 为零的情况，并保留正常播放的不足一步余量。该行为已通过无界面测试，编辑器实际点击尚未验收。[动画](zh-CN-animation-roadmap)提供姿态和表现，不能替代专用角色控制器。
+默认固定步长为 1/60 秒，每帧最多 8 步、累计上限 0.25 秒；Box2D 求解子步独立配置，默认 4。播放单步恰好推进一个固定步，包括 TimeScale 为零的情况，并保留正常播放的不足一步余量。角色移动所需的姿态和表现由[动画工作流](zh-CN-animation-workflow)提供。
 
 ## 相关内容
 
