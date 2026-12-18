@@ -56,6 +56,7 @@
   - [Player 打包与分发](zh-CN-platform-build-packaging)
 - **扩展与引擎架构**
   - [模块结构](zh-CN-architecture-modules)
+  - [跨平台标准库](zh-CN-architecture-portability)
   - [反射与序列化](zh-CN-architecture-reflection-serialization)
   - [反射元数据与标签](zh-CN-architecture-reflection-metadata)
   - [任务系统与线程模型](zh-CN-architecture-jobs-threading)
@@ -125,6 +126,7 @@
   - [Player Packaging and Distribution](en-platform-build-packaging)
 - **Extending the Engine**
   - [Module Structure](en-architecture-modules)
+  - [Portable Standard Library](en-architecture-portability)
   - [Reflection and Serialization](en-architecture-reflection-serialization)
   - [Reflection Metadata and Tags](en-architecture-reflection-metadata)
   - [Jobs and Threading](en-architecture-jobs-threading)
