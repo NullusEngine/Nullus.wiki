@@ -93,9 +93,17 @@ The Asset Browser provides:
 - Object reference pickers
 - Preview in the Asset View panel
 
-For example, drag `Assets/Prefabs/Cube 3.prefab` onto the `Assets` row in the folder tree to move it to `Assets/Cube 3.prefab`. Reference scanning starts in the background when you hover over a valid folder. The file moves only after you release the mouse and validation succeeds. Dropping back into the source folder is disabled even with `Ctrl`, and the cursor shows a prohibited symbol.
+For example, drag `Assets/Prefabs/Cube 3.prefab` onto the `Assets` row in the folder tree to move it to `Assets/Cube 3.prefab`. Hovering checks the destination. Releasing the mouse moves the Prefab and its `.meta` together, preserving the asset ID and preview. References by ID remain valid. A plain path stored in a string does not follow the move. Dropping back into the source folder is disabled even with `Ctrl`, and the cursor shows a prohibited symbol.
 
 When you create a Prefab by dragging a scene object into a folder or move an existing Prefab, the grid updates as soon as the file operation succeeds. Existing thumbnails stay visible while the browser imports the changes.
+
+On Windows, the pointer shows a dotted outline when moving an object and a plus sign when copying. Dragging a scene object into the Asset Browser to create and connect a Prefab shows a link arrow. A prohibited symbol indicates an invalid destination.
+
+To import an external folder, open the destination in the Asset Browser and drag the folder from your file manager onto the panel. **Import Folder** copies the directory in the background and preserves relative paths such as `Bistro_v5_2/Textures`. The folder appears as a unit and the editor queues import for supported assets. A name collision adds a numeric suffix. Copied assets receive new IDs. Undo removes the imported folder if its contents are unchanged.
+
+On Windows, a progress window opens while the editor scans the folder. It shows the number of files copied and the total, then the verification and publication stages, followed by the asset being imported. The copy count excludes `.meta` files. Only supported sources enter the asset import queue.
+
+If you move a folder into `Assets` outside the editor, the editor needs permission to create `.meta` files in each directory. If the log reports `asset-meta-write-failed`, move the affected folder outside `Assets` and drag it back into a writable destination through the Asset Browser.
 
 Thumbnails are generated per type: textures, material spheres, model previews, Prefab previews, and a generic icon. A generation failure records a reason and falls back to the type icon instead of leaving a blank entry.
 
