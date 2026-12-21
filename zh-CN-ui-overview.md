@@ -207,7 +207,21 @@ Button { background-color: var(--accent, #808080); }
 
 光标移动和选区变化在下一次保留帧中重绘，即使文本和绘制命令数量没有变化。展示签名包含命令流的实际几何，因此光标移动无需等待下一次闪烁。
 
-Windows 宿主通过 `SetTextInputRect` 注册当前聚焦光标左上角的屏幕像素坐标和行高。平台后端把矩形转换为客户区坐标来定位组合与候选窗口，并在 `IMR_QUERYCHARPOSITION` 中返回屏幕坐标。组合输入开始前就应注册光标，窗口移动或布局变化后更新。
+在 Windows 上，点击 Launcher 的项目搜索框或 Editor 的图标浏览器搜索框，切换到中文拼音输入法，输入 `zhong`。输入框会预览拼音，搜索结果保持不变。选择候选字“中”后，搜索条件只更新一次。取消组合输入会保留原来的搜索词。
+
+Launcher 和 Editor 的窗口控件通过 `UIWindowInput` 接收指针、键盘和文本事件。Tab 和 Shift+Tab 分别向后和向前移动焦点。一次按下、抬起和由此产生的点击共享点击次数。Windows 上使用系统的双击时间和距离设置。滚轮事件保留滚动时按住的修饰键。
+
+文本框获得焦点后，按 Ctrl+A 全选，Ctrl+C、Ctrl+X 和 Ctrl+V 分别复制、剪切和粘贴，Ctrl+Z 撤销上一次编辑。Ctrl+Backspace 和 Ctrl+Delete 按词删除。键入、粘贴和输入法提交的文字遵守相同的字符过滤和 UTF-8 字节上限。每次有效替换记为一步撤销，提交或取消编辑会清空本次撤销历史。掩码字段禁止复制和剪切。在 Windows 上，Launcher、Editor 和 Game 通过 `UIClipboardSystem::BindWindow` 连接窗口剪贴板。
+
+列表、树和表格滚动时保留上下边缘露出一部分的行。嵌套视图优先滚动内层，到达边界后外层可继续滚动。虚拟化面板可通过 `BindVerticalScroll` 绑定面板持有的滚动位置，并通过 `UIVisibleRows::Calculate` 获取可见行范围和包含预加载行的构建范围。两个范围都不包含结束索引。
+
+使用 `UIInputRouter` 向控件树分发输入。按采样处理手势时，`PointerRouter` 返回实际按下和松开的目标。把 `PointerRouter::GetFocusManager()` 传给 `KeyboardRouter`，即可将按键和提交的文字发送到同一焦点控件。目标监听器可调用 `PreventDefault()`，在修改编辑缓冲区前拒绝本次输入。
+
+用 `FocusManager::SetFocus` 设置焦点，用 `FocusNext` 和 `FocusPrevious` 按 Tab 顺序移动。重建控件树后调用 `PointerRouter::SetRoot`，独立管理键盘焦点时调用 `FocusManager::Validate`。同类型控件按稳定标识匹配，没有标识时按非空名称匹配。只有唯一匹配的控件能继承焦点。
+
+`UITextInput` 按焦点窗口分发预编辑、取消和上屏事件，顺序与按键和指针事件一致。搜索等业务逻辑监听 `ValueChanged`，只在文本值实际改变时响应。平台的 `GetCommittedText()` 不包含拼音预览。
+
+Launcher 和 Editor 在面板绘制后调用 `UIImeBridge::Sync`。它读取当前窗口中焦点文本框的光标，计入面板偏移和 DPI 缩放，再通过 `SetTextInputRect` 登记光标左上角的屏幕像素坐标和行高。在 Windows 上，候选窗随光标定位，停靠面板和浮动窗口使用各自的客户区。光标闪烁时定位保持稳定，焦点离开输入框后清除定位。
 
 ## 动画
 

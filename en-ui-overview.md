@@ -205,7 +205,21 @@ Events build a parent path before dispatch, and elements manage subscriptions th
 
 Caret movement and selection changes repaint in the next retained frame, including when the text and command count stay unchanged. Presentation signatures include the command stream's geometry, so caret movement does not wait for the next blink.
 
-On Windows, hosts register the top-left of the current focused caret in screen pixels plus its line height through `SetTextInputRect`. The platform backend converts this rectangle to client coordinates for composition/candidate placement and returns screen coordinates for `IMR_QUERYCHARPOSITION`. Register the caret before pre-edit starts and refresh it after window moves or layout changes.
+On Windows, click the project search field in Launcher or the search field in the Editor's Icon Browser. With a Chinese Pinyin IME active, type `zhong`. The field previews the composition while the current search results stay in place. Select `中` to apply the search once, or cancel the composition to retain the previous query.
+
+Windowed controls in Launcher and Editor receive pointer, keyboard and text events through `UIWindowInput`. Tab and Shift+Tab move focus in either direction. A press, its release and the resulting click carry the same click count. On Windows the count uses the system double-click time and distance. Scroll handlers receive the modifier keys held when the wheel moved.
+
+In a focused text field, use Ctrl+A to select all, Ctrl+C, Ctrl+X and Ctrl+V to copy, cut and paste, and Ctrl+Z to undo the last edit. Ctrl+Backspace and Ctrl+Delete remove a word. Text typed, pasted or committed by an IME follows the same character filter and UTF-8 byte limit. Each accepted replacement counts as one undo step. Committing or cancelling the edit ends its undo history. Masked fields block copying and cutting. Launcher, Editor and Game use `UIClipboardSystem::BindWindow` to connect the host clipboard on Windows.
+
+Lists, trees and tables keep partially visible rows at both edges when scrolling. In nested views, the inner view uses the wheel first. At its limit, the parent can continue scrolling. Virtualized panels can use `BindVerticalScroll` to bind a panel-owned offset and `UIVisibleRows::Calculate` to obtain the visible and overscan intervals. Both intervals exclude the end index.
+
+Use `UIInputRouter` to route input to a control tree. For sampled gestures, `PointerRouter` reports the actual press and release targets. Pass `PointerRouter::GetFocusManager()` to `KeyboardRouter` to send keys and committed text to the same focused control. A target listener can use `PreventDefault()` to reject an edit before it changes the buffer.
+
+Set focus with `FocusManager::SetFocus` and move in tab order with `FocusNext` and `FocusPrevious`. After rebuilding the tree, call `PointerRouter::SetRoot` or, for standalone keyboard focus, `FocusManager::Validate`. Focus transfers to a unique control of the same type with the same stable identity. Controls without an identity use their nonempty name for matching.
+
+`UITextInput` delivers composition updates, cancellations and committed text in order with key and pointer events for the focused window. Bind searches and other edits to `ValueChanged`. Only committed text changes the value. The platform's `GetCommittedText()` excludes the preview.
+
+After painting a panel, Launcher and Editor call `UIImeBridge::Sync`. It reads the focused field's caret, applies the pane offset and DPI scale, and supplies the screen position of the caret's top-left corner and the line height to `SetTextInputRect`. On Windows, candidate placement follows the caret in the receiving window's client area, including docked and floating panels. The position stays stable while the caret blinks and clears when the field loses focus.
 
 ## Animation
 
